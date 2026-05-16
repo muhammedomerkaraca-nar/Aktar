@@ -5,6 +5,8 @@ import { Users, Activity, Server, HardDrive, Copy, Check, MessageSquare, BookOpe
 
 gsap.registerPlugin(ScrollTrigger);
 
+const BASE = import.meta.env.BASE_URL;
+
 /* ═══════════════════════════════════════════════
    THEME SYSTEM — DARK ONLY
    ═══════════════════════════════════════════════ */
@@ -74,7 +76,7 @@ function HeroSection() {
       {/* Video Background */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
         <video autoPlay loop muted playsInline preload="auto" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.05)' }}>
-          <source src="/mc_anim_hero.mp4" type="video/mp4" />
+          <source src={BASE + "mc_anim_hero.mp4"} type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,16,0.6) 0%, rgba(5,8,16,0.2) 30%, rgba(5,8,16,0.5) 70%, #050810 100%)' }} />
       </div>
@@ -199,7 +201,7 @@ function AIBuilderSection() {
             </div>
           </div>
           <div className="ai-anim" style={{ position: 'relative' }}>
-            <img src="/img_aibuild.jpg" alt="AI Builder" style={{ width: '100%', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 30px 80px rgba(0,0,0,0.9)' }} />
+            <img src={BASE + "img_aibuild.jpg"} alt="AI Builder" style={{ width: '100%', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 30px 80px rgba(0,0,0,0.9)' }} />
             <div style={{ position: 'absolute', bottom: '-1.5rem', left: '-1.5rem', padding: '1.2rem 2rem', background: '#0a0e17', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px' }}>
               <p className="font-cinzel" style={{ fontSize: '1.5rem', color: '#4ade80' }}>12,847</p>
               <p className="font-inter" style={{ fontSize: '0.7rem', color: '#a0aec0', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Structures Built</p>
@@ -225,10 +227,10 @@ function FeaturesSection() {
   }, []);
 
   const features = [
-    { icon: Cloud, title: 'Dynamic Weather', desc: 'Custom weather engine with cinematic storms. Lightning charges redstone, rain fills reservoirs.', img: '/img_feat_1.jpg' },
-    { icon: Shield, title: 'Custom Dungeons', desc: '47 hand-built labyrinths with unique mechanics, boss fights, and legendary loot.', img: '/img_feat_2.jpg' },
-    { icon: Sword, title: 'Faction Warfare', desc: 'Claim territory, defend your citadel, conquer rivals. Weekly wars across a 10,000-block world.', img: '/img_feat_3.jpg' },
-    { icon: Gem, title: 'Economy & Trade', desc: 'Thriving player-driven market with shops, auctions, and central exchange. 2M+ transactions monthly.', img: '/img_feat_4.jpg' },
+    { icon: Cloud, title: 'Dynamic Weather', desc: 'Custom weather engine with cinematic storms. Lightning charges redstone, rain fills reservoirs.', img: BASE + 'img_feat_1.jpg' },
+    { icon: Shield, title: 'Custom Dungeons', desc: '47 hand-built labyrinths with unique mechanics, boss fights, and legendary loot.', img: BASE + 'img_feat_2.jpg' },
+    { icon: Sword, title: 'Faction Warfare', desc: 'Claim territory, defend your citadel, conquer rivals. Weekly wars across a 10,000-block world.', img: BASE + 'img_feat_3.jpg' },
+    { icon: Gem, title: 'Economy & Trade', desc: 'Thriving player-driven market with shops, auctions, and central exchange. 2M+ transactions monthly.', img: BASE + 'img_feat_4.jpg' },
   ];
 
   return (
@@ -278,14 +280,14 @@ function CinematicShowcase() {
   }, []);
 
   const scenes = [
-    { img: '/mc_hero_main.jpg', title: 'Explore the World', desc: 'Steve in full diamond armor overlooking a vast generated world at sunset.', tag: 'ADVENTURE' },
-    { img: '/mc_pvp.jpg', title: 'Epic Faction Wars', desc: 'Massive PvP battles with 20+ players. TNT explosions, castle sieges.', tag: 'PVP' },
-    { img: '/mc_anim_storm.mp4', title: 'Face the Storm', desc: 'Epic thunderstorms with real lightning. Watch the world change.', tag: 'WEATHER', isVideo: true },
-    { img: '/mc_ocean.jpg', title: 'Dive into the Deep', desc: 'Explore ocean monuments, discover underwater temples.', tag: 'EXPLORATION' },
-    { img: '/mc_end.jpg', title: 'Conquer the End', desc: 'Team up to defeat the Ender Dragon. Claim the ultimate prize.', tag: 'BOSS' },
-    { img: '/mc_redstone.jpg', title: 'Master Redstone', desc: 'Build incredible machines. From auto-farms to super smelters.', tag: 'TECH' },
-    { img: '/mc_home.jpg', title: 'Make It Home', desc: 'Cozy interiors with enchanting tables, storage rooms.', tag: 'BUILD' },
-    { img: '/mc_event.jpg', title: 'Community Events', desc: 'Weekly server events with 50+ players. Fireworks, competitions.', tag: 'EVENTS' },
+    { img: BASE + 'mc_hero_main.jpg', title: 'Explore the World', desc: 'Steve in full diamond armor overlooking a vast generated world at sunset.', tag: 'ADVENTURE' },
+    { img: BASE + 'mc_pvp.jpg', title: 'Epic Faction Wars', desc: 'Massive PvP battles with 20+ players. TNT explosions, castle sieges.', tag: 'PVP' },
+    { img: BASE + 'mc_anim_storm.mp4', title: 'Face the Storm', desc: 'Epic thunderstorms with real lightning. Watch the world change.', tag: 'WEATHER', isVideo: true },
+    { img: BASE + 'mc_ocean.jpg', title: 'Dive into the Deep', desc: 'Explore ocean monuments, discover underwater temples.', tag: 'EXPLORATION' },
+    { img: BASE + 'mc_end.jpg', title: 'Conquer the End', desc: 'Team up to defeat the Ender Dragon. Claim the ultimate prize.', tag: 'BOSS' },
+    { img: BASE + 'mc_redstone.jpg', title: 'Master Redstone', desc: 'Build incredible machines. From auto-farms to super smelters.', tag: 'TECH' },
+    { img: BASE + 'mc_home.jpg', title: 'Make It Home', desc: 'Cozy interiors with enchanting tables, storage rooms.', tag: 'BUILD' },
+    { img: BASE + 'mc_event.jpg', title: 'Community Events', desc: 'Weekly server events with 50+ players. Fireworks, competitions.', tag: 'EVENTS' },
   ];
 
   return (
@@ -339,15 +341,15 @@ function GallerySection() {
   }, []);
 
   const images = [
-    { src: '/img_gal_1.jpg', caption: 'The Obsidian Spire', author: 'VoidArchitect' },
-    { src: '/img_gal_2.jpg', caption: 'Abyssal Gardens', author: 'DeepDiver' },
-    { src: '/img_gal_3.jpg', caption: 'Aurora Tower', author: 'FrostWeaver' },
-    { src: '/img_gal_4.jpg', caption: 'Nether Highway', author: 'BlazeRunner' },
-    { src: '/img_gal_5.jpg', caption: 'Canopy Village', author: 'TreeMancer' },
-    { src: '/img_gal_6.jpg', caption: 'Frozen Citadel', author: 'IceQueen' },
-    { src: '/mc_hero_main.jpg', caption: 'Sunset Watch', author: 'PixelKing' },
-    { src: '/mc_pvp.jpg', caption: 'The Great Siege', author: 'WarLord99' },
-    { src: '/mc_end.jpg', caption: 'Dragon Slayer', author: 'EnderHunter' },
+    { src: BASE + 'img_gal_1.jpg', caption: 'The Obsidian Spire', author: 'VoidArchitect' },
+    { src: BASE + 'img_gal_2.jpg', caption: 'Abyssal Gardens', author: 'DeepDiver' },
+    { src: BASE + 'img_gal_3.jpg', caption: 'Aurora Tower', author: 'FrostWeaver' },
+    { src: BASE + 'img_gal_4.jpg', caption: 'Nether Highway', author: 'BlazeRunner' },
+    { src: BASE + 'img_gal_5.jpg', caption: 'Canopy Village', author: 'TreeMancer' },
+    { src: BASE + 'img_gal_6.jpg', caption: 'Frozen Citadel', author: 'IceQueen' },
+    { src: BASE + 'mc_hero_main.jpg', caption: 'Sunset Watch', author: 'PixelKing' },
+    { src: BASE + 'mc_pvp.jpg', caption: 'The Great Siege', author: 'WarLord99' },
+    { src: BASE + 'mc_end.jpg', caption: 'Dragon Slayer', author: 'EnderHunter' },
   ];
 
   return (
